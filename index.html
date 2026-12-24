@@ -459,7 +459,7 @@ function dekat(o){if(o.v||o.ns||S.mode!=='play'||S.s<o.s)return;if(o.gap===undef
 
 /* ---------- Papan markah ---------- */
 // Tampal URL Web App (Apps Script) di sini untuk menghidupkan papan markah bersama.
-const PAPAN_URL='';
+const PAPAN_URL='https://script.google.com/macros/s/AKfycbwhggPIG0-4hOiqOpF0CdZBmB-CQnYXwyjMof8KmiQYP8NVrlb8lBjxyPayrrdgRuoQ4g/exec';
 let nama=baca('pacu-nama',''),pid=baca('pacu-id','');if(!pid){pid=Array.from({length:16},()=>'abcdefghijkmnpqrstuvwxyz23456789'[Math.random()*32|0]).join('');tulis('pacu-id',pid)}
 async function panggil(o){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const q=await fetch(PAPAN_URL,{method:'POST',body:JSON.stringify(o),signal:c.signal}),j=await q.json();if(!j.ok)throw Error(j.ralat||'ralat');return j}finally{clearTimeout(t)}}
 let bp=0;
